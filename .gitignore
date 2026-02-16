@@ -1,0 +1,41 @@
+# --- Build Artifacts ---
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# --- Compiled Object Files ---
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# --- Executables ---
+*.exe
+*.out
+*.app
+
+# --- Editor / OS Junk ---
+.DS_Store
+Thumbs.db
+
+# --- VS Code ---
+.vscode/
+*.code-workspace
+
+# --- Logs ---
+*.log
+
+# --- Generated Files ---
+compile_commands.json
+
+# --- External Libraries ---
+external/*/build/
+external/*/bin/
+external/*/lib/

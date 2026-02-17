@@ -2,7 +2,6 @@
 A minimal 3D FPS engine built from scratch for learning and experimentation.
 
 ### Directory Structure
-
 ```
 minimal-fps-engine/
 │
@@ -24,4 +23,19 @@ minimal-fps-engine/
 ├── CMakeLists.txt     # build system
 └── README.md
 
+```
+
+### Install the required packages
+```bash
+sudo apt update
+
+sudo apt install -y \
+    xorg-dev \
+    libx11-dev \
+    libxrandr-dev \
+    libxinerama \
+    libxcursor-dev \
+    libxi-dev \
+    mesa-common-dev \
+    libgl1-mesa-dev
 ```

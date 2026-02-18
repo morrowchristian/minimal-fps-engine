@@ -25,17 +25,8 @@ minimal-fps-engine/
 
 ```
 
-### Install the required packages
+### Install the required packages on MacOS (using Homebrew)
 ```bash
-sudo apt update
-
-sudo apt install -y \
-    xorg-dev \
-    libx11-dev \
-    libxrandr-dev \
-    libxinerama \
-    libxcursor-dev \
-    libxi-dev \
-    mesa-common-dev \
-    libgl1-mesa-dev
+brew install cmake
+brew install glfwe
 ```

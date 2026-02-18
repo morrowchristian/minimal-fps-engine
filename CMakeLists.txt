@@ -9,9 +9,17 @@ add_executable(minimal_fps_engine
     src/main.cpp
 )
 
+# Add GLFW include directory manually (Homebrew)
+target_include_directories(minimal_fps_engine PRIVATE /opt/homebrew/include)
+
 find_package(glfw3 REQUIRED)
 
+add_library(glad external/glad/src/glad.c)
+target_include_directories(glad PUBLIC external/glad/include)
+target_compile_definitions(minimal_fps_engine PRIVATE GL_SILENCE_DEPRECATION)
+
 target_link_libraries(minimal_fps_engine
+    glad
     glfw
     "-framework Cocoa"
     "-framework IOKit"

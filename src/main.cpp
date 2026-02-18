@@ -3,7 +3,7 @@
 
 int main()
 {
-    if (!glfwInit())
+    if (!glfwInit()) 
     {
         std::cerr << "Failed to initialize GLFW" << std::endl;
         return -1;

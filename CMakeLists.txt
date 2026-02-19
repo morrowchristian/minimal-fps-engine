@@ -7,22 +7,34 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(minimal_fps_engine
     src/main.cpp
+    src/renderer/Shader.cpp
+)
+
+# Copy assets folder to the build directory after building
+add_custom_command(TARGET minimal_fps_engine POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets
+        ${CMAKE_CURRENT_BINARY_DIR}/assets
 )
 
 # Add GLFW include directory manually (Homebrew)
 target_include_directories(minimal_fps_engine PRIVATE /opt/homebrew/include)
 
 find_package(glfw3 REQUIRED)
+find_package(glm CONFIG REQUIRED)
 
 add_library(glad external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
+
 target_compile_definitions(minimal_fps_engine PRIVATE GL_SILENCE_DEPRECATION)
 
 target_link_libraries(minimal_fps_engine
-    glad
-    glfw
-    "-framework Cocoa"
-    "-framework IOKit"
-    "-framework CoreVideo"
-    "-framework OpenGL"
+    PRIVATE
+        glad
+        glfw
+        glm::glm
+        "-framework Cocoa"
+        "-framework IOKit"
+        "-framework CoreVideo"
+        "-framework OpenGL"
 )

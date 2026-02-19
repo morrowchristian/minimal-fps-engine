@@ -17,8 +17,10 @@ add_custom_command(TARGET minimal_fps_engine POST_BUILD
         ${CMAKE_CURRENT_BINARY_DIR}/assets
 )
 
-# Add GLFW include directory manually (Homebrew)
-target_include_directories(minimal_fps_engine PRIVATE /opt/homebrew/include)
+# macOS-only include path (Homebrew)
+if(APPLE)
+    target_include_directories(minimal_fps_engine PRIVATE /opt/homebrew/include)
+endif()
 
 find_package(glfw3 REQUIRED)
 find_package(glm CONFIG REQUIRED)
@@ -26,15 +28,28 @@ find_package(glm CONFIG REQUIRED)
 add_library(glad external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
-target_compile_definitions(minimal_fps_engine PRIVATE GL_SILENCE_DEPRECATION)
+# macOS-only OpenGL deprecation silence
+if(APPLE)
+    target_compile_definitions(minimal_fps_engine PRIVATE GL_SILENCE_DEPRECATION)
+endif()
 
+# Link core libraries
 target_link_libraries(minimal_fps_engine
-    PRIVATE
-        glad
-        glfw
-        glm::glm
+    glad
+    glfw
+    glm::glm
+)
+
+# Platform-specific OpenGL linking
+if(APPLE)
+    target_link_libraries(minimal_fps_engine
         "-framework Cocoa"
         "-framework IOKit"
         "-framework CoreVideo"
         "-framework OpenGL"
-)
+    )
+elseif(WIN32)
+    target_link_libraries(minimal_fps_engine
+        opengl32
+    )
+endif()

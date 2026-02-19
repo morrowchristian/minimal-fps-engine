@@ -35,18 +35,31 @@ minimal-fps-engine/
 
 ## 🛠️ Setup (macOS)
 
-Install dependencies with Homebrew:
+### Install dependencies
 
-```
+#### macOS (Homebrew):
+```bash
 brew install cmake
 brew install glfw
 brew install glm
 ```
 
+#### Windows
+```bash
+# Install vcpkg
+git clone https://github.com/microsoft/vcpkggit clone https://github.com/microsoft/vcpkg
+cd vcpkg
+.\bootstrap-vcpkg.bat
+
+# Install GLFW + GLM
+.\vcpkg install glfw3 glm
+
+# Integrate vcpkg with system
+.\vcpkg integrate install
+```
+
 ---
-
 ## 🔧 GLAD Configuration
-
 GLAD loader configuration used for this project:  
 `https://glad.dav1d.de/#language=c&specification=gl&api=gl%3D4.1&profile=core&loader=on`
 

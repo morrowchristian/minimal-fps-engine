@@ -8,7 +8,7 @@ This file documents *why* things were built, not just *what* was built — givin
 
 ## 2026‑02‑18 — First Triangle Rendered
 
-**Screenshot:** `docs/progress/triangle.png`
+**Screenshot:** `docs/progress/2026-02-18-render-triangle.png`
 
 ### Summary
 Successfully created an OpenGL 4.1 Core context on macOS, initialized GLAD, set up a VAO/VBO pipeline, compiled minimal shaders, and rendered the first triangle.  

@@ -55,7 +55,7 @@ GLAD loader configuration used for this project:
 ### **First Rendered Triangle (OpenGL 4.1 Core on macOS)**  
 This is the engine’s first successful GPU draw call — the foundation of the renderer.
 
-![First Triangle](docs/progress/triangle.png)
+![First Triangle](docs/progress/2026-02-18-render-triangle.png)
 
 ---
 

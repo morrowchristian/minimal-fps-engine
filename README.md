@@ -1,8 +1,12 @@
 # minimal-fps-engine
-A minimal 3D FPS engine built from scratch for learning and experimentation.
+A minimal 3D FPS engine built from scratch for learning, experimentation, and building real engine‑development fundamentals.  
+This project focuses on clean architecture, modern C++, and a reproducible OpenGL 4.1 Core pipeline on macOS.
 
-### Directory Structure
-```
+---
+
+## 📁 Directory Structure
+
+'''
 minimal-fps-engine/
 │
 ├── src/
@@ -18,18 +22,54 @@ minimal-fps-engine/
 │
 ├── assets/            # models, textures, shaders
 │
-├── docs/              # design notes, architecture diagrams
+├── docs/              # design notes, progress screenshots, architecture diagrams
+│   └── progress/
+│       └── triangle.png
 │
 ├── CMakeLists.txt     # build system
 └── README.md
+'''
 
-```
+---
 
-### Install the required packages on MacOS (using Homebrew)
-```bash
+## 🛠️ Setup (macOS)
+
+Install dependencies with Homebrew:
+
+'''
 brew install cmake
-brew install glfwe
-```
+brew install glfw
+'''
 
-### GLAD
-Permalink: https://glad.dav1d.de/#language=c&specification=gl&api=gl%3D4.1&api=gles1%3Dnone&api=gles2%3Dnone&api=glsc2%3Dnone&profile=core&loader=on
+---
+
+## 🔧 GLAD Configuration
+
+GLAD loader configuration used for this project:  
+`https://glad.dav1d.de/#language=c&specification=gl&api=gl%3D4.1&profile=core&loader=on`
+
+---
+
+## 🚀 Progress
+
+### **First Rendered Triangle (OpenGL 4.1 Core on macOS)**  
+This is the engine’s first successful GPU draw call — the foundation of the renderer.
+
+![First Triangle](docs/progress/triangle.png)
+
+---
+
+## 🎯 Goals
+
+- Build a clean, modular FPS engine architecture  
+- Learn modern OpenGL fundamentals  
+- Implement a real-time renderer from scratch  
+- Add camera, movement, input, and world systems  
+- Grow the engine incrementally with version-controlled milestones  
+
+---
+
+## 📌 Notes
+
+This project is intentionally minimal and educational.  
+The goal is clarity, reproducibility, and understanding — not feature bloat.

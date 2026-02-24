@@ -2,16 +2,21 @@
   "version": 3,
   "configurePresets": [
     {
+      "name": "macos-clang",
+      "generator": "Ninja",
+      "binaryDir": "build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "/usr/bin/clang",
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++"
+      }
+    },
+    {
       "name": "windows-msvc",
       "generator": "Ninja",
       "binaryDir": "build",
-      "environment": {
-        "VSCMD_ARG_TGT_ARCH": "x64",
-        "VSCMD_ARG_HOST_ARCH": "x64"
-      },
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_TOOLCHAIN_FILE": "C:/Users/Morro/vcpkg/scripts/buildsystems/vcpkg.cmake",
         "VCPKG_TARGET_TRIPLET": "x64-windows"
       }

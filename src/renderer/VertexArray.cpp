@@ -18,7 +18,10 @@ void VertexArray::Unbind() const {
     glBindVertexArray(0);
 }
 
-void VertexArray::AddAttribute(unsigned int index, int count, GLenum type, bool normalized, int stride, const void* offset) {
+void VertexArray::AddAttribute(GLuint index, GLint count, GLenum type, GLboolean normalized, GLsizei stride, const void* offset)
+{
     glEnableVertexAttribArray(index);
-    glVertexAttribPointer(index, count, type, normalized ? GL_TRUE : GL_FALSE, stride, offset);
+    glVertexAttribPointer(index, count, type, normalized, stride, offset);
+
+    m_Attributes.push_back({ index, count, type, normalized, stride, offset });
 }

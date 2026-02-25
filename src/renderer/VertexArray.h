@@ -1,6 +1,7 @@
 // src/renderer/VertexArray.h
 #pragma once
 #include <glad/glad.h>
+#include <vector>
 
 class VertexArray {
 public:
@@ -9,9 +10,27 @@ public:
 
     void Bind() const;
     void Unbind() const;
-
-    void AddAttribute(unsigned int index, int count, GLenum type, bool normalized, int stride, const void* offset);
+    
+    void AddAttribute(
+        GLuint index, 
+        GLint count, 
+        GLenum type, 
+        GLboolean normalized, 
+        GLsizei stride, 
+        const void* offset
+    );
 
 private:
     unsigned int m_RendererID;
+
+    struct VertexAttribute {
+        GLuint index;
+        GLint count;
+        GLenum type;
+        GLboolean normalized;
+        GLsizei stride;
+        const void* offset;
+    };
+
+    std::vector<VertexAttribute> m_Attributes;
 };

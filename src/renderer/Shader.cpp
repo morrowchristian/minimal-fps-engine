@@ -2,6 +2,7 @@
 #include "Shader.h"
 
 #include <glad/glad.h>
+#include <glm/gtc/type_ptr.hpp>
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -62,17 +63,36 @@ void Shader::setFloat(const std::string& name, float value) const
     glUniform1f(location, value);
 }
 
+void Shader::setMat4(const std::string& name, const glm::mat4& mat) const
+{
+    int location = const_cast<Shader*>(this)->GetUniformLocation(name);
+    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(mat));
+}
+
+void Shader::setMat3(const std::string& name, const glm::mat3& mat) const
+{
+    int location = const_cast<Shader*>(this)->GetUniformLocation(name);
+    glUniformMatrix3fv(location, 1, GL_FALSE, glm::value_ptr(mat));
+}
+
+void Shader::setVec2(const std::string& name, const glm::vec2& value) const
+{
+    int location = const_cast<Shader*>(this)->GetUniformLocation(name);
+    glUniform2fv(location, 1, glm::value_ptr(value));
+}
+
 void Shader::setVec3(const std::string& name, const glm::vec3& value) const
 {
     int location = const_cast<Shader*>(this)->GetUniformLocation(name);
     glUniform3fv(location, 1, &value[0]);
 }
 
-void Shader::setMat4(const std::string& name, const glm::mat4& mat) const
+void Shader::setVec4(const std::string& name, const glm::vec4& value) const
 {
     int location = const_cast<Shader*>(this)->GetUniformLocation(name);
-    glUniformMatrix4fv(location, 1, GL_FALSE, &mat[0][0]);
+    glUniform4fv(location, 1, glm::value_ptr(value));
 }
+
 
 /*========================================
 =            Private Helpers             =
@@ -148,7 +168,7 @@ int Shader::GetUniformLocation(const std::string& name)
         return m_UniformLocationCache[name];
 
     // Query OpenGL
-    int location = const_cast<Shader*>(this)->GetUniformLocation(name);
+    int location = glGetUniformLocation(m_programID, name.c_str());
 
     if (location == -1)
         std::cout << "[Shader] Warning: uniform '" << name << "' does not exist.\n";

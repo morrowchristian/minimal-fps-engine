@@ -1,10 +1,14 @@
+// src/renderer/Shader.cpp  
 #include "Shader.h"
 
 #include <glad/glad.h>
-
 #include <fstream>
 #include <sstream>
 #include <iostream>
+
+/*========================================
+=               Lifecycle                =
+========================================*/
 
 Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath)
 {
@@ -26,15 +30,53 @@ Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath)
 Shader::~Shader()
 {
     if (m_programID != 0)
-    {
         glDeleteProgram(m_programID);
-    }
 }
+
+/*========================================
+=               Public API               =
+========================================*/
 
 void Shader::use() const
 {
     glUseProgram(m_programID);
 }
+
+// Uniform helpers (will be updated to use GetUniformLocation)
+
+void Shader::setBool(const std::string& name, bool value) const
+{
+    int location = glGetUniformLocation(m_programID, name.c_str());
+    glUniform1i(location, static_cast<int>(value));
+}
+
+void Shader::setInt(const std::string& name, int value) const
+{
+    int location = glGetUniformLocation(m_programID, name.c_str());
+    glUniform1i(location, value);
+}
+
+void Shader::setFloat(const std::string& name, float value) const
+{
+    int location = glGetUniformLocation(m_programID, name.c_str());
+    glUniform1f(location, value);
+}
+
+void Shader::setVec3(const std::string& name, const glm::vec3& value) const
+{
+    int location = glGetUniformLocation(m_programID, name.c_str());
+    glUniform3fv(location, 1, &value[0]);
+}
+
+void Shader::setMat4(const std::string& name, const glm::mat4& mat) const
+{
+    int location = glGetUniformLocation(m_programID, name.c_str());
+    glUniformMatrix4fv(location, 1, GL_FALSE, &mat[0][0]);
+}
+
+/*========================================
+=            Private Helpers             =
+========================================*/
 
 std::string Shader::loadFile(const std::string& path) const
 {
@@ -95,34 +137,23 @@ void Shader::linkProgram(unsigned int vertexShader, unsigned int fragmentShader)
     }
 }
 
-// Uniform helpers
+/*========================================
+=      Uniform Location Caching          =
+========================================*/
 
-void Shader::setBool(const std::string& name, bool value) const
+int Shader::GetUniformLocation(const std::string& name)
 {
-    int location = glGetUniformLocation(m_programID, name.c_str());
-    glUniform1i(location, static_cast<int>(value));
-}
+    // Check cache first
+    if (m_UniformLocationCache.contains(name))
+        return m_UniformLocationCache[name];
 
-void Shader::setInt(const std::string& name, int value) const
-{
+    // Query OpenGL
     int location = glGetUniformLocation(m_programID, name.c_str());
-    glUniform1i(location, value);
-}
 
-void Shader::setFloat(const std::string& name, float value) const
-{
-    int location = glGetUniformLocation(m_programID, name.c_str());
-    glUniform1f(location, value);
-}
+    if (location == -1)
+        std::cout << "[Shader] Warning: uniform '" << name << "' does not exist.\n";
 
-void Shader::setVec3(const std::string& name, const glm::vec3& value) const
-{
-    int location = glGetUniformLocation(m_programID, name.c_str());
-    glUniform3fv(location, 1, &value[0]);
-}
-
-void Shader::setMat4(const std::string& name, const glm::mat4& mat) const
-{
-    int location = glGetUniformLocation(m_programID, name.c_str());
-    glUniformMatrix4fv(location, 1, GL_FALSE, &mat[0][0]);
+    // Cache result
+    m_UniformLocationCache[name] = location;
+    return location;
 }

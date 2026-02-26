@@ -122,6 +122,7 @@ int main() {
 
         // Draw triangle
         shader.use();
+        shader.setVec3("u_Color", glm::vec3(1.0f, 0.0f, 0.0f)); // red
         vao.Bind();
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
@@ -129,6 +130,7 @@ int main() {
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
+
 
     // ------------------------------------------------------------
     // Shutdown

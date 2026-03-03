@@ -43,7 +43,9 @@ void Shader::use() const
     glUseProgram(m_programID);
 }
 
-// Uniform helpers (will be updated to use GetUniformLocation)
+/*========================================
+=            Uniform Helpers             =
+========================================*/
 
 void Shader::setBool(const std::string& name, bool value) const
 {
@@ -84,7 +86,7 @@ void Shader::setVec2(const std::string& name, const glm::vec2& value) const
 void Shader::setVec3(const std::string& name, const glm::vec3& value) const
 {
     int location = const_cast<Shader*>(this)->GetUniformLocation(name);
-    glUniform3fv(location, 1, &value[0]);
+    glUniform3fv(location, 1, glm::value_ptr(value));
 }
 
 void Shader::setVec4(const std::string& name, const glm::vec4& value) const
@@ -92,7 +94,6 @@ void Shader::setVec4(const std::string& name, const glm::vec4& value) const
     int location = const_cast<Shader*>(this)->GetUniformLocation(name);
     glUniform4fv(location, 1, glm::value_ptr(value));
 }
-
 
 /*========================================
 =            Private Helpers             =
@@ -163,17 +164,18 @@ void Shader::linkProgram(unsigned int vertexShader, unsigned int fragmentShader)
 
 int Shader::GetUniformLocation(const std::string& name)
 {
-    // Check cache first
+    // 1. Check cache
     if (m_UniformLocationCache.contains(name))
         return m_UniformLocationCache[name];
 
-    // Query OpenGL
+    // 2. Query OpenGL
     int location = glGetUniformLocation(m_programID, name.c_str());
 
+    // 3. Log missing uniforms once
     if (location == -1)
         std::cout << "[Shader] Warning: uniform '" << name << "' does not exist.\n";
 
-    // Cache result
+    // 4. Cache and return
     m_UniformLocationCache[name] = location;
     return location;
 }

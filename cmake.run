@@ -6,7 +6,9 @@ echo "=== Deleting cache ==="
 rm -rf build
 
 echo "=== Configuring ==="
-cmake -G Ninja -S . -B build
+cmake -G Ninja -S . -B build \
+    -DCMAKE_C_COMPILER=clang \
+    -DCMAKE_CXX_COMPILER=clang++
 
 echo "=== Building ==="
 cmake --build build

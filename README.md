@@ -118,7 +118,7 @@ The engine’s first successful GPU draw call — the foundation of the renderer
 Added a complete uniform system with cached locations and typed setters.  
 The renderer now uses uniform‑driven color instead of vertex colors.
 
-![Uniform Color](docs/progress/2026-02-20-uniform-color.png)
+![Uniform Color](docs/progress/2026-03-08-uniform-color.png)
 
 ### **Vertex‑Colored Triangle (Shader Class + VAO Layout Update)**  
 Demonstrates the Shader abstraction, interleaved vertex attributes, and color interpolation.

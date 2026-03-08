@@ -20,7 +20,6 @@ add_executable(minimal_fps_engine
 
 # ------------------------------------------------------------
 # Asset Copy (post-build)
-# Copies the assets/ folder into the build directory
 # ------------------------------------------------------------
 add_custom_command(TARGET minimal_fps_engine POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -29,7 +28,7 @@ add_custom_command(TARGET minimal_fps_engine POST_BUILD
 )
 
 # ------------------------------------------------------------
-# macOS: Homebrew Include Path (GLM, GLFW, etc.)
+# macOS: Homebrew Include Path
 # ------------------------------------------------------------
 if(APPLE)
     target_include_directories(minimal_fps_engine PRIVATE /opt/homebrew/include)
@@ -38,8 +37,9 @@ endif()
 # ------------------------------------------------------------
 # Dependencies: GLFW + GLM
 # ------------------------------------------------------------
-find_package(glfw3 REQUIRED)
-find_package(glm CONFIG REQUIRED)
+add_subdirectory(external/glfw)
+
+target_include_directories(minimal_fps_engine PRIVATE external/glm/glm)
 
 # ------------------------------------------------------------
 # GLAD (OpenGL Loader)
@@ -60,7 +60,6 @@ endif()
 target_link_libraries(minimal_fps_engine
     glad
     glfw
-    glm::glm
 )
 
 # ------------------------------------------------------------

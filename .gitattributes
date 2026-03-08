@@ -1,0 +1,67 @@
+# ============================================================================
+# Line Endings
+# Enforce LF for all text-based source files across all platforms.
+# ============================================================================
+
+* text=auto eol=lf
+
+# ============================================================================
+# Source Code (C/C++/GLSL)
+# ============================================================================
+
+*.c     text eol=lf
+*.cpp   text eol=lf
+*.h     text eol=lf
+*.hpp   text eol=lf
+*.inl   text eol=lf
+
+*.vert  text eol=lf
+*.frag  text eol=lf
+*.glsl  text eol=lf
+
+# ============================================================================
+# Scripts
+# ============================================================================
+
+*.sh    text eol=lf
+*.py    text eol=lf
+
+# ============================================================================
+# Build Files
+# ============================================================================
+
+CMakeLists.txt text eol=lf
+*.cmake        text eol=lf
+
+# ============================================================================
+# Documentation
+# ============================================================================
+
+*.md     text eol=lf
+*.txt    text eol=lf
+
+# ============================================================================
+# Binary Files (never modify line endings)
+# ============================================================================
+
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.bmp    binary
+*.ico    binary
+
+*.ttf    binary
+*.otf    binary
+
+*.zip    binary
+*.tar    binary
+*.gz     binary
+
+# ============================================================================
+# Vendor Libraries
+# GLM headers are text; everything else stays binary or ignored.
+# ============================================================================
+
+external/glm/**/*.hpp text eol=lf
+external/glm/**/*.inl text eol=lf

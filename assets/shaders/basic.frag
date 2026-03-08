@@ -1,9 +1,19 @@
-#version 410 core
+// ============================================================================
+// basic.frag
+// Fragment shader using a uniform color for all fragments.
+// ============================================================================
 
-in vec3 vColor;
+#version 330 core
+
 out vec4 FragColor;
+
+uniform vec3 u_Color;
+
+/*==============================================================================
+    Fragment Shader Entry Point
+==============================================================================*/
 
 void main()
 {
-    FragColor = vec4(vColor, 1.0);
+    FragColor = vec4(u_Color, 1.0);
 }

@@ -1,0 +1,31 @@
+# ============================================================================
+# EditorConfig: Consistent formatting across all editors and platforms
+# ============================================================================
+
+root = true
+
+# Default settings for all files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# C/C++ source files
+[*.{c,cpp,h,hpp,inl}]
+indent_size = 4
+
+# GLSL shaders
+[*.{vert,frag,glsl}]
+indent_size = 4
+
+# Scripts
+[*.sh]
+indent_style = space
+indent_size = 2
+
+# Markdown / documentation
+[*.md]
+trim_trailing_whitespace = false

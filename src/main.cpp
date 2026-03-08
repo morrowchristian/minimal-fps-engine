@@ -1,8 +1,8 @@
-// ============================================================================
-// main.cpp
-// Minimal OpenGL bootstrap for testing the rendering pipeline. Initializes
-// GLFW/GLAD, sets up a VAO/VBO, loads shaders, and renders a simple triangle.
-// ============================================================================
+/*==============================================================================
+    main.cpp
+    Minimal OpenGL bootstrap for testing the rendering pipeline. Initializes
+    GLFW/GLAD, sets up a VAO/VBO, loads shaders, and renders a simple triangle.
+==============================================================================*/
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
@@ -62,7 +62,7 @@ int main()
 ==============================================================================*/
 
     float vertices[] = {
-        // positions        // colors
+        // positions        // colors (unused now)
          0.0f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
         -0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
          0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f
@@ -88,6 +88,33 @@ int main()
     Shader shader("assets/shaders/basic.vert", "assets/shaders/basic.frag");
 
 /*==============================================================================
+    Quick Color Palette (for testing uniforms)
+==============================================================================*/
+
+    glm::vec3 color;
+
+    // Neon colors
+    // color = glm::vec3(0.0f, 1.0f, 0.2f);   // neon green
+    // color = glm::vec3(1.0f, 0.0f, 0.4f);   // neon pink
+    // color = glm::vec3(0.0f, 0.8f, 1.0f);   // neon cyan
+
+    // Primary colors
+    // color = glm::vec3(1.0f, 0.0f, 0.0f);   // red
+    // color = glm::vec3(0.0f, 1.0f, 0.0f);   // green
+    // color = glm::vec3(0.0f, 0.0f, 1.0f);   // blue
+
+    // Warm colors
+    // color = glm::vec3(1.0f, 0.5f, 0.0f);   // orange
+    // color = glm::vec3(1.0f, 1.0f, 0.0f);   // yellow
+
+    // Cool colors
+    // color = glm::vec3(0.2f, 0.6f, 1.0f);   // sky blue
+    // color = glm::vec3(0.3f, 0.9f, 0.7f);   // mint
+
+    // Active color
+    color = glm::vec3(0.0f, 1.0f, 0.2f);      // neon green (current)
+
+/*==============================================================================
     Render Loop
 ==============================================================================*/
 
@@ -97,7 +124,7 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
         shader.use();
-        shader.setVec3("u_Color", glm::vec3(1.0f, 0.0f, 0.0f));
+        shader.setVec3("u_Color", color);
 
         vao.Bind();
         glDrawArrays(GL_TRIANGLES, 0, 3);

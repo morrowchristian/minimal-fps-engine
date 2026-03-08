@@ -37,6 +37,27 @@ The engine now renders a fully interpolated, vertex‑colored triangle — confi
 
 ---
 
+## 2026‑03‑08 — Uniform System + Typed Setters (Issue #8)
+
+**Screenshot:** `docs/progress/2026-02-20-uniform-color.png`
+
+### Summary
+Implemented a complete uniform system inside the `Shader` class, including:
+- Cached uniform locations
+- Typed uniform setters (`setFloat`, `setVec3`, `setMat4`, etc.)
+- Error reporting for missing uniforms
+- Updated renderer to use uniform‑driven color instead of vertex colors
+
+This establishes the foundation for transforms, camera matrices, and material systems.
+
+### Notes
+- Uniform locations are cached to avoid repeated `glGetUniformLocation` calls
+- Added naming conventions (`u_` prefix)
+- Updated shader files to use uniform‑driven color
+- This completes Issue #8 under the **Rendering Foundations** milestone
+
+---
+
 # ⭐ Template for Future Entries
 
 ### YYYY‑MM‑DD — <Issue Title>  
@@ -72,9 +93,10 @@ Each issue should represent:
 
 ### **3. Create a Feature Branch for Each Issue**
 Use the format:
-```
+
+'''
 feat/<issue-number>-<short-slug>
-```
+'''
 
 ### **4. Implement Incrementally**
 - Commit in small, meaningful steps  
@@ -100,17 +122,3 @@ Every issue that produces visible progress should update:
 When all issues under a milestone are closed:
 - Add a final milestone summary to the DEVLOG  
 - Optionally update the README milestone section  
-
----
-
-This workflow gives you:
-
-- A clean, intentional commit history  
-- A professional PR trail  
-- A chronological devlog  
-- A visual timeline of progress  
-- A reproducible engineering process  
-- Zero clutter  
-- Zero overhead  
-
-Perfect for a solo engine project.

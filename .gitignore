@@ -39,3 +39,13 @@ compile_commands.json
 external/*/build/
 external/*/bin/
 external/*/lib/
+
+# --- Catch nested build dirs inside GLM vendor ---
+external/glm/**/build/
+
+# --- GLM Vendor Cleanup ---
+external/glm/glm/doc/
+external/glm/glm/.github/
+external/glm/glm/cmake/
+external/glm/glm/CMakeLists.txt
+external/glm/glm/copying.txt

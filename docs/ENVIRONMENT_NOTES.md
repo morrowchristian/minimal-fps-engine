@@ -1,6 +1,7 @@
 # Environment Notes
 
-This project uses a simple, editor‑independent build pipeline driven by a Bash script named `cmake.run`. This replaces all VS Code tasks and CMake Tools build/run commands.
+This project uses a simple, editor‑independent build pipeline driven by a Bash script named `cmake.run`.  
+This replaces all VS Code tasks and CMake Tools build/run commands.
 
 ---
 
@@ -10,9 +11,9 @@ This project uses a simple, editor‑independent build pipeline driven by a Bash
 - Build directory: `build/`  
 - Full rebuild + run:
 
-    ```sh
-    ./cmake.run
-    ```
+```
+./cmake.run
+```
 
 The script performs:
 
@@ -38,9 +39,9 @@ VS Code is used only for:
 
 Provided by:
 
-    ```json
-    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
-    ```
+```
+"C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+```
 
 CMake Tools is used **only** for IntelliSense, not for building or running.
 
@@ -51,9 +52,9 @@ CMake Tools is used **only** for IntelliSense, not for building or running.
 
 Launch configuration:
 
-    ```json
-    "program": "${workspaceFolder}/build/minimal_fps_engine"
-    ```
+```
+"program": "${workspaceFolder}/build/minimal_fps_engine"
+```
 
 ### Run / Debug
 
@@ -91,7 +92,7 @@ Launch configuration:
 
 ## Notes
 
-- `.vscode/` is ignored by Git, so all workspace settings are local-only.  
+- `.vscode/` is ignored by Git, so all workspace settings are local‑only.  
 - GLSL files (`*.vert`, `*.frag`) are recognized automatically.  
 - The build pipeline is now fully controlled by `cmake.run`, not VS Code.  
 - This environment is stable, reproducible, and cross‑platform.
